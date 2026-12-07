@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Bhaskara</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Calculadora de Bhaskara</h1>
+
+    <p>Sou sua calculadora de equações do segundo grau!</p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="equacao"
+            placeholder="Digite sua equação"
+            required
+        >
+
+        <button type="submit">Calcular</button>
+
+    </form>
+
+    <div id="resultado">
+
+        {% if resultado %}
+
+            {% if resultado.erro %}
+
+                <p>{{ resultado.erro }}</p>
+
+            {% else %}
+
+                <p>Delta: {{ resultado.delta }}</p>
+
+                {% if resultado.raiz1 is defined %}
+                    <p>Primeira raiz: {{ resultado.raiz1 }}</p>
+                {% endif %}
+
+                {% if resultado.raiz2 is defined %}
+                    <p>Segunda raiz: {{ resultado.raiz2 }}</p>
+                {% endif %}
+
+                {% if resultado.mensagem %}
+                    <p>{{ resultado.mensagem }}</p>
+                {% endif %}
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
